@@ -42,7 +42,9 @@ def mean_elevation(array):
 Would you approve it in a code review? I probably would. It is also exactly what
 an AI assistant writes.
 
-Now test it against a small elevation-style raster that ships with GeoCase:
+Now test it against
+[`geotiff_nodata_small`](../_generated/catalog/cases/geotiff_nodata_small.md), a
+small raster that ships with GeoCase:
 
 ```bash
 pip install "geocase[raster]" pytest
@@ -94,8 +96,9 @@ disagree, there is something worth investigating.
 
 Here is a real example. GDAL can hand features to Python one at a time, or in
 bulk through [Apache Arrow](https://arrow.apache.org/), which is faster. Both
-routes should return the same features. This reads one GeoPackage file both ways,
-asking for everything inside a bounding box:
+routes should return the same features. This reads one GeoPackage file,
+[`empty_geometry_gpkg`](../_generated/catalog/cases/empty_geometry_gpkg.md), both
+ways, asking for everything inside a bounding box:
 
 ```bash
 pip install "geocase[vector]" pyogrio pyarrow
@@ -130,12 +133,14 @@ by about 0.2°. GDAL reported success and returned a dataset 23 pixels wide and 
 pixels tall. A pipeline would fail later, somewhere else, with a confusing
 message.
 ([Details](2026-10-22-antimeridian-warp-zero-rows.md),
+[test file](../_generated/catalog/cases/optical_dateline_small.md),
 [gdal#15266](https://github.com/OSGeo/gdal/issues/15266))
 
 **2. A coordinate that became zero.** GDAL wrote `1e-14` as `0` in both WKT and
 GeoJSON, while `1e-13` survived. The number is tiny, but the digits were lost
 with no warning.
 ([Details](2026-10-15-gdal-writes-1e-14-as-0.md),
+[test file](../_generated/catalog/cases/numeric_boundary_1e14.md),
 [gdal#15317](https://github.com/OSGeo/gdal/issues/15317))
 
 **3. Rows with no shape.** This is the Arrow example above.
@@ -168,9 +173,13 @@ Each case has three parts:
   find the cases you need.
 - **Facts.** Known properties you can assert against, such as the NoData value.
 
-There are 175 cases covering vector, raster and NetCDF. Besides NoData and the
-180° line, they include layers whose coordinate systems don't match, swapped
-latitude and longitude, rotated rasters and invalid shapes. You can
+There are 175 cases covering vector, raster and NetCDF. Besides
+[NoData](../_generated/catalog/risk/nodata-ignored.md) and the
+[180° line](../_generated/catalog/risk/extent-antimeridian.md), they include
+layers whose coordinate systems don't match,
+[swapped latitude and longitude](../_generated/catalog/risk/crs-axis-order.md),
+[rotated rasters](../_generated/catalog/risk/transform-rotated.md) and invalid
+shapes. You can
 [browse them all](../_generated/catalog/index.md).
 
 You don't have to name cases one by one. This runs your test once for every
