@@ -22,6 +22,12 @@ the entry verbatim.
 
 ## [Unreleased]
 
+### Fixed
+
+- `assert_nodata_value`, `assert_nodata_masked` and `assert_no_nodata_pixels`
+  now recognize NaN as a NoData sentinel. The catalog also checks that a
+  declared `expected_nodata_value` of NaN occurs in the pixels (#230).
+
 ### Changed — three cases declare their dtype; the raster coverage matrix is corrected (#213)
 
 - `geotiff_int8_small` now declares `expected_dtype: int8`.
