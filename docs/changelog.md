@@ -28,12 +28,12 @@ the entry verbatim.
 
 ## [Unreleased]
 
-### Changed — rules for AI-assisted and outside contributions
+### Fixed — raster coverage counts use exact tags (#223)
 
-No case, CRS, dtype, nodata, id or `risk_types` changed. `CONTRIBUTING.md` now asks
-contributors to comment on an issue before opening a pull request, to disclose AI tools,
-and to have a person check the work. A new pull request template asks about both. The development agent takes work and instructions
-only from issues and comments written by the owner, and skips pull requests from forks.
+The coverage matrix now counts each matching case once per product family
+and checks delivery styles by tag. Mentions in case names or descriptions
+had inflated the Mask, DEM / Terrain and COG counts. Only the reporting
+tool changed. The catalog and its tags are unchanged.
 
 ### Changed — three cases declare their dtype; the raster coverage matrix is corrected (#213)
 
